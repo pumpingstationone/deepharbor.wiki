@@ -26,4 +26,23 @@ This is the current directory hierarchy of the Deep Harbor system
     * `db-init` - Invoked by Docker Compose for setting up the database container
     * `sql` - Contains the schema definition file. All DDL is located here    
   * `tools` (scripts to back up the database, generate oauth2-compatible secrets, etc.)
+
+There are also some top-level files:
+* `Deep Harbor Presentation 12-25.pdf`
+  - PDF of the initial presentation given to the PS1 Board and interested members in December 2025.
+* `docker-compose.yml`
+  - For deploying Deep Harbor on a new system. Sets up a private network, creates the containers, etc.
+* `nginx.conf`
+  - Used by nginx for proxying requests the the various services. Used during `docker compose` when setting up the nginx container.
+* `README.md`
+  - The standard readme file that gives a more concise description of what everything is
+* `rebuild_gateway.sh`
+  - Shell script for redeploying nginx; when services are added or changed the container needs to be redeployed to pick up the changes. This script does that.
+* `reset_for_restart.sh`
+  - This is the most dangerous file in the entire repository. It is essentially the "nuke from orbit" script that completely tears down the existing Deep Harbor deployment (removing all containers, images, volumes; hope you made a backup of your data!, and networks. Use this when you want to Start All Over®.
+* `start_dh.sh`
+  - Uses docker compose to configure the private network and brings up the containers
+* `stop_dh.sh`
+  - Brings down the containers and removes the private network
+
   
