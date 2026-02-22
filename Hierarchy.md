@@ -16,7 +16,7 @@ This is the current directory hierarchy of the Deep Harbor system
       * `DHIdentity` - Handles messages regarding member identification (e.g., name changes, initial setup, etc.)
       * `DHStatus` - Logic to handle what happens when membership status changes
     * `utilities` (generally non-interactive services that perform system-level functions)
-      * [`RFID2DB`](RFID2DB) - Listens for access events from the RFID board and writes them to the database
+      * [[`RFID2DB`|RFID2DB]] - Listens for access events from the RFID board and writes them to the database
     * `workers` (Components that perform specific tasks on individual external components like Active Directory)
       * `DH2AD` - Deep Harbor to Active Directory; provides services for interacting with Active Directory for member data
       * `DH2RFID` - Deep Harbor to RFID; provides services for registering and enabling member fobs for door access
