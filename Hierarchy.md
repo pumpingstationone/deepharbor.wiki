@@ -21,7 +21,7 @@ This is the current directory hierarchy of the Deep Harbor system
       * `DH2AD` - Deep Harbor to Active Directory; provides services for interacting with Active Directory for member data
       * `DH2RFID` - Deep Harbor to RFID; provides services for registering and enabling member fobs for door access
       * `DHADController` - Contains all the code to interact with Active Directory and B2C (Azure-based SSO system)
-      * `DHRFIDReader` - Contains all code to send and receive messages from the RFID controller board
+      * [`DHRFIDReader`](DHRFIDReader) - Contains all code to send and receive messages from the RFID controller board
   * `pg` (All Postgresql-specific files)
     * `db-init` - Invoked by Docker Compose for setting up the database container
     * `sql` - Contains the schema definition file. All DDL is located here    
