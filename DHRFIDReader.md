@@ -9,3 +9,10 @@ The reason for the bifurcation of tag responsibilities between `DH2RFID` and `DH
 Both `DHRFIDReader` and `DH2RFID` share a private Docker volume, `/app/shared`, that is used to communicate between the two containers. The logic is found in the `process_queue()` function in `main.py`, but to wit, `DHRIDReader` watches the directory for "messages" in the form of files ending in `.json`. When a `json` file is seen, it is immediately moved to another directory ("`processing`") for reading. The json payload is parsed for the operation to be be performed along with any additional data (e.g. the tag number). 
 
 Responses are sent back via the same channel in the `RESPONSE_DIR` where the file is created and then renamed to include the `.json` suffix. The reason for this is because `DH2RIFD` is _also_ listening for messages (i.e. status messages) and the delay of creating the file, writing its contents, and closing it, could potentially cause `DH2RFID` to read an incomplete file. Because file renames are [an atomic operation](https://man7.org/linux/man-pages/man2/rename.2.html), the file "appears" to `DHRFID` as a complete message/file to be processed.
+
+## Operations Performed
+There are four major functions this program performs on the board:
+* Add a tag
+* Remove a tag
+* Set the date and time of the clock on the board
+* Get the date and time of the clock on the board
